@@ -25,6 +25,15 @@ import {
 } from "@/lib/admin/db";
 import { verstuurBedankMail, verstuurFactuurMail } from "@/lib/admin/email";
 import { FactuurRegel, parseEuro } from "@/lib/admin/types";
+import {
+  importeerUitgaven,
+  maakUitgave,
+  UITGAVE_CATEGORIEEN,
+  UitgaveInvoer,
+  updateUitgave,
+  verwijderUitgave,
+} from "@/lib/admin/uitgaven";
+import { IMPORT_UITGAVEN } from "@/lib/admin/uitgaven-import";
 
 function tekst(formData: FormData, naam: string): string {
   return String(formData.get(naam) ?? "").trim();
@@ -273,4 +282,95 @@ export async function instellingenOpslaanActie(formData: FormData): Promise<void
   }
   revalidatePath("/admin/instellingen");
   redirect("/admin/instellingen?opgeslagen=1");
+}
+
+/* ---------- uitgaven ---------- */
+
+function uitgaveUitForm(formData: FormData): UitgaveInvoer {
+  const leverancier = tekst(formData, "leverancier");
+  const omschrijving = tekst(formData, "omschrijving");
+  const datum = tekst(formData, "datum");
+  if (!leverancier || !omschrijving) throw new Error("Leverancier en omschrijving zijn verplicht.");
+  if (!datum) throw new Error("Vul de factuurdatum in.");
+
+  const bedrag_excl_cent = parseEuro(tekst(formData, "bedrag_excl"));
+  if (bedrag_excl_cent < 0) throw new Error("Het bedrag kan niet negatief zijn.");
+
+  // Btw: ingevuld bedrag wint; anders berekend uit het gekozen tarief
+  const btwInvoer = tekst(formData, "btw_bedrag");
+  const tarief = Number(formData.get("btw_tarief") ?? 21);
+  const btw_cent = btwInvoer
+    ? parseEuro(btwInvoer)
+    : Math.round((bedrag_excl_cent * tarief) / 100);
+
+  const categorieInvoer = tekst(formData, "categorie");
+  const categorie = (UITGAVE_CATEGORIEEN as readonly string[]).includes(categorieInvoer)
+    ? categorieInvoer
+    : "overig";
+
+  return {
+    leverancier,
+    omschrijving,
+    factuurnummer: tekstOfNull(formData, "factuurnummer"),
+    categorie,
+    datum,
+    bedrag_excl_cent,
+    btw_cent,
+    opmerking: tekstOfNull(formData, "opmerking"),
+  };
+}
+
+function ververs() {
+  revalidatePath("/admin/uitgaven");
+  revalidatePath("/admin/btw");
+  revalidatePath("/admin");
+}
+
+export async function uitgaveMakenActie(formData: FormData): Promise<void> {
+  await vereisAdminOfGooi();
+  try {
+    await maakUitgave(uitgaveUitForm(formData));
+  } catch (e) {
+    metFout("/admin/uitgaven", e);
+  }
+  ververs();
+  redirect("/admin/uitgaven?toegevoegd=1");
+}
+
+export async function uitgaveBijwerkenActie(formData: FormData): Promise<void> {
+  await vereisAdminOfGooi();
+  const id = Number(formData.get("id"));
+  try {
+    await updateUitgave(id, uitgaveUitForm(formData));
+  } catch (e) {
+    metFout(`/admin/uitgaven/${id}`, e);
+  }
+  ververs();
+  redirect("/admin/uitgaven");
+}
+
+export async function uitgaveVerwijderenActie(formData: FormData): Promise<void> {
+  await vereisAdminOfGooi();
+  const id = Number(formData.get("id"));
+  try {
+    await verwijderUitgave(id);
+  } catch (e) {
+    metFout(`/admin/uitgaven/${id}`, e);
+  }
+  ververs();
+  redirect("/admin/uitgaven");
+}
+
+export async function uitgavenImporterenActie(): Promise<void> {
+  await vereisAdminOfGooi();
+  let resultaat: { toegevoegd: number; overgeslagen: number };
+  try {
+    resultaat = await importeerUitgaven(IMPORT_UITGAVEN);
+  } catch (e) {
+    metFout("/admin/uitgaven", e);
+  }
+  ververs();
+  redirect(
+    `/admin/uitgaven?geimporteerd=${resultaat.toegevoegd}&overgeslagen=${resultaat.overgeslagen}`
+  );
 }

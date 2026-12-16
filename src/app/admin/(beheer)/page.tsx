@@ -1,13 +1,20 @@
 import Link from "next/link";
 import { alleFacturen, getInstellingen } from "@/lib/admin/db";
+import { alleUitgaven } from "@/lib/admin/uitgaven";
+import { berekenJaar, huidigKwartaal } from "@/lib/admin/cijfers";
 import { berekenTotalen, datumNL, euro } from "@/lib/admin/types";
 import { foutmelding, knop, kop, paneel, statusKleur } from "../ui";
 
 export default async function Overzicht() {
   let facturen;
   let instellingen;
+  let uitgaven;
   try {
-    [facturen, instellingen] = await Promise.all([alleFacturen(), getInstellingen()]);
+    [facturen, instellingen, uitgaven] = await Promise.all([
+      alleFacturen(),
+      getInstellingen(),
+      alleUitgaven(),
+    ]);
   } catch (e) {
     return (
       <div>
@@ -36,6 +43,9 @@ export default async function Overzicht() {
 
   const instellingenCompleet = Boolean(instellingen.iban && instellingen.btw_nummer);
 
+  const nu = huidigKwartaal();
+  const ditKwartaal = berekenJaar(nu.jaar, facturen, uitgaven).kwartalen[nu.kwartaal - 1];
+
   return (
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -55,7 +65,7 @@ export default async function Overzicht() {
         </p>
       ) : null}
 
-      <div className="mb-10 grid gap-4 sm:grid-cols-3">
+      <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { titel: "Openstaand", bedrag: openstaand },
           { titel: `Betaald in ${jaar}`, bedrag: betaaldDitJaar },
@@ -68,6 +78,18 @@ export default async function Overzicht() {
             <p className="font-display text-3xl text-ink">{euro(blok.bedrag)}</p>
           </div>
         ))}
+        <Link href="/admin/btw" className={`${paneel} transition hover:border-amber`}>
+          <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-dim">
+            {ditKwartaal.btw_te_betalen_cent < 0 ? "Btw terug" : "Btw te betalen"} Q
+            {nu.kwartaal}
+          </p>
+          <p className="font-display text-3xl text-ink">
+            {euro(Math.abs(ditKwartaal.btw_te_betalen_cent))}
+          </p>
+          <p className="mt-2 font-mono text-[11px] text-dim">
+            resultaat {euro(ditKwartaal.resultaat_cent)} →
+          </p>
+        </Link>
       </div>
 
       <h2 className="mb-4 font-mono text-xs uppercase tracking-wider text-dim">

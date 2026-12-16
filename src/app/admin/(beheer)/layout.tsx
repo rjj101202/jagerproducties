@@ -5,6 +5,8 @@ import { uitloggenActie } from "../actions";
 const NAV = [
   { href: "/admin", tekst: "Overzicht" },
   { href: "/admin/facturen", tekst: "Facturen" },
+  { href: "/admin/uitgaven", tekst: "Uitgaven" },
+  { href: "/admin/btw", tekst: "Btw & cijfers" },
   { href: "/admin/klanten", tekst: "Klanten" },
   { href: "/admin/outreach", tekst: "Outreach" },
   { href: "/admin/instellingen", tekst: "Instellingen" },

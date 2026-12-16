@@ -18,7 +18,7 @@ Er zijn drie omgevingsvariabelen nodig (zie `.env.example`). Lokaal zet je ze in
 3. Voor lokaal gebruik: kopieer de `DATABASE_URL` uit Vercel (Storage →
    database → `.env.local`-tabblad) naar je eigen `.env.local`.
 
-De tabellen (`klanten`, `facturen`, `instellingen`) worden bij het eerste
+De tabellen (`klanten`, `facturen`, `uitgaven`, `instellingen`) worden bij het eerste
 gebruik automatisch aangemaakt.
 
 ### 2. Resend (mail versturen, gratis tot 3.000 mails/maand)
@@ -49,6 +49,20 @@ Zet een lang, uniek wachtwoord in `ADMIN_PASSWORD`. Daarmee log je in op
    factuurnummer als betaalkenmerk, een QR-code en de PDF als bijlage.
 5. Is er betaald? **Markeer als betaald.** Op het overzicht zie je wat er nog
    openstaat.
+
+## Uitgaven en btw-aangifte
+
+- **Uitgaven** → voer elke inkoopfactuur in (leverancier, datum, bedrag excl.
+  btw en het btw-bedrag van de factuur; laat je het btw-bedrag leeg, dan wordt
+  het uit het gekozen tarief berekend). Facturen die in de code klaarstaan
+  (`src/lib/admin/uitgaven-import.ts`) importeer je met één knop; al
+  aanwezige factuurnummers worden overgeslagen.
+- **Btw & cijfers** → per kwartaal: omzet, uitgaven, resultaat, btw over de
+  omzet, voorbelasting en wat je per saldo aan de Belastingdienst betaalt (of
+  terugkrijgt), plus de uiterste aangiftedatum. Daaronder het jaaroverzicht met
+  uitgaven per categorie en per kwartaal de rubrieken voor de aangifte (1a/1b
+  en 5b) en alle onderliggende facturen en uitgaven. Alleen verstuurde en
+  betaalde facturen tellen mee, op factuurdatum.
 
 Factuurnummers lopen automatisch op (`2026-001`, `2026-002`, …). Verstuurde
 facturen zijn bewust niet meer te bewerken of te verwijderen — dat hoort zo
