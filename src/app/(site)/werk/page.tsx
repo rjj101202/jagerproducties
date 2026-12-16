@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
-import { CtaBand, Frame, PageHeader } from "@/components/ui";
+import { ArrowLink, CtaBand, Frame, PageHeader } from "@/components/ui";
+import { graph, videoObject } from "@/lib/schema";
 import { MEDIA } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Werk — producties van Jager Producties",
+  title: "Werk: bedrijfsfilms, aftermovies en sportvideo's",
   description:
-    "Bekijk producties van Jager Producties, waaronder patiëntenfilms voor Stichting Duos, de sportieve clubvideo voor FC De Bilt en de horecavideo voor De Maaltuin.",
+    "Bekijk producties van Jager Producties: kennisevent Stevin, horecavideo De Maaltuin, patiëntenfilm Erasmus MC, clubvideo FC De Bilt, aftermovie Swim to Fight Cancer.",
+  alternates: { canonical: "/werk" },
 };
 
 type CaseItem = {
@@ -22,6 +25,8 @@ type CaseItem = {
   meta: string;
   body: string;
   link?: { href: string; label: string };
+  /** Interne casuspagina, als die bestaat. */
+  caseHref?: string;
   facts: string[];
 };
 
@@ -61,6 +66,7 @@ const CASES: CaseItem[] = [
       href: "https://www.youtube.com/@StichtingduosNl2011",
       label: "Naar de YouTube-pagina van Stichting Duos",
     },
+    caseHref: "/bedrijven/stichting-duos",
     facts: [
       "Opdrachtgever: Stichting Duos",
       "Genre: patiëntenfilm / zorg",
@@ -125,6 +131,17 @@ const CASES: CaseItem[] = [
 export default function WerkPage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          CASES.filter((c) => c.video).map((c) =>
+            videoObject({
+              name: `${c.client}: ${c.title}`,
+              description: c.body,
+              src: c.video as string,
+            })
+          )
+        )}
+      />
       <PageHeader
         kicker="Werk"
         title="De selects"
@@ -171,6 +188,11 @@ export default function WerkPage() {
                     <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-dim">
                       {c.body}
                     </p>
+                    {c.caseHref && (
+                      <ArrowLink href={c.caseHref} className="mt-5">
+                        Bekijk de casus {c.client}
+                      </ArrowLink>
+                    )}
                     {c.link && (
                       <a
                         href={c.link.href}

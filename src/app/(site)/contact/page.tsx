@@ -4,16 +4,17 @@ import { PageHeader } from "@/components/ui";
 import { MAILTO, TEL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact — plan een kort gesprek",
+  title: "Contact videograaf Utrecht: plan een kort gesprek",
   description:
     "Neem contact op met Jager Producties: mail info@jagerproducties.nl en vertel kort wat je wilt maken. Je krijgt snel antwoord en na één gesprek een voorstel met vaste prijs.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <>
       <PageHeader
-        kicker="Contact"
+        kicker="Contact · Utrecht en heel Nederland"
         title="En… actie"
         intro="Geen formulier of wachtrij, stuur me een mailtje of bel me en kunnen we samen wat moois gaan maken!"
       />
@@ -49,7 +50,7 @@ export default function ContactPage() {
                     Werkgebied
                   </p>
                   <p className="mt-2 font-display text-2xl uppercase tracking-wide">
-                    Heel Nederland
+                    Utrecht en heel Nederland
                   </p>
                 </div>
               </div>

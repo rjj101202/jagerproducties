@@ -4,10 +4,14 @@ import { CtaBand, Frame } from "@/components/ui";
 import { EMAIL, MEDIA, TEL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Over — videograaf Remy Jager",
+  title: "Over videograaf Remy Jager, Utrecht",
   description:
-    "Jager Producties is het videoproductiebedrijf van Remy Jager: één maker die concept, camera en montage in eigen hand houdt. Klein, persoonlijk en scherp op beeld.",
+    "Remy Jager is videograaf en oprichter van Jager Producties in Utrecht. Bedrijfsfilms, aftermovies en sportvideo's door heel Nederland, met vast team voor grotere producties.",
+  alternates: { canonical: "/over" },
 };
+
+// TODO(Remy): oprichtingsjaar invullen, bijv. "2019". Leeg = niet getoond.
+const SINCE = "";
 
 export default function OverPage() {
   return (
@@ -26,24 +30,28 @@ export default function OverPage() {
           <Reveal delay={120}>
             <div>
               <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-amber">
-                Remy Jager — videograaf
+                Remy Jager · videograaf Utrecht
               </p>
               <h1 className="mt-4 font-display text-4xl uppercase leading-[1.05] tracking-wide sm:text-5xl">
                 Even voorstellen
               </h1>
               <div className="mt-6 max-w-2xl space-y-5 text-[16.5px] leading-relaxed text-dim">
                 <p>
-                  Mijn naam is Remy Jager, 26 jaar en masterstudent aan de
-                  Universiteit Utrecht, én woonachtig in Utrecht. Ik ben naast
-                  mijn studie ook met veel plezier videograaf. Ik geniet van alle
-                  verschillende plekken waar ik hierdoor terecht kom: de ene keer
-                  bij een winkelcentrum, dan weer bij een voetbalclub, een
-                  restaurant of een theater. Je spreekt zo veel leuke en
-                  interessante mensen, en ziet veel van het land.
+                  Ik ben Remy Jager, videograaf en oprichter van Jager
+                  Producties in Utrecht{SINCE ? ` sinds ${SINCE}` : ""}. Vanuit
+                  Utrecht werk ik door heel Nederland voor bedrijven,
+                  organisaties en events: van een bedrijfsfilm voor een
+                  zorginstelling tot de aftermovie van een festival of de
+                  clubvideo van een voetbalvereniging. Ik werkte onder meer voor
+                  Erasmus MC, Stichting DUOS, Revolt, MPower, De Maaltuin, Stevin
+                  en FC De Bilt.
                 </p>
                 <p>
-                  Naast events en bedrijfsvideo&apos;s heb ik ook ervaring met
-                  bruiloften.
+                  Wat ik mooi vind aan dit vak: je komt overal. De ene week een
+                  winkelcentrum, dan een theater, een restaurant of een
+                  sportveld. Overal spreek je mensen met een verhaal, en dat
+                  verhaal breng ik in beeld zonder dat het als reclame voelt.
+                  Naast bedrijfs- en eventvideo heb ik ervaring met bruiloften.
                 </p>
                 <p>
                   Ik film met een Sony A7III, voorzien van een goede lens, en een

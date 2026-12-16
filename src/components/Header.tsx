@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+/** `?menu` in de URL (handig voor visuele controle); false tijdens SSR. */
+const noop = () => () => {};
+const readMenuParam = () =>
+  new URLSearchParams(window.location.search).has("menu");
+const serverMenuParam = () => false;
 
 const NAV = [
   { href: "/werk", label: "Werk", tc: "01" },
@@ -29,12 +35,19 @@ export default function Header() {
   }, []);
   const solid = scrolled || open;
 
-  // Menu sluiten bij navigatie + scroll-lock als het open staat
-  useEffect(() => setOpen(false), [pathname]);
-  // ?menu in de URL opent het menu (handig voor visuele controle)
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).has("menu")) setOpen(true);
-  }, []);
+  // Menu sluiten bij navigatie (state aanpassen tijdens render, zonder effect)
+  const [prevPath, setPrevPath] = useState(pathname);
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    setOpen(false);
+  }
+  // ?menu in de URL opent het menu één keer na hydration
+  const menuParam = useSyncExternalStore(noop, readMenuParam, serverMenuParam);
+  const [menuParamSeen, setMenuParamSeen] = useState(false);
+  if (menuParam && !menuParamSeen) {
+    setMenuParamSeen(true);
+    setOpen(true);
+  }
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
     return () => {

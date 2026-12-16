@@ -1,6 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
+
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+const subscribeMotion = (cb: () => void) => {
+  const mq = window.matchMedia(REDUCED_MOTION);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const readMotionOk = () => !window.matchMedia(REDUCED_MOTION).matches;
+/** Server: alleen de poster, dus geen video. */
+const serverMotionOk = () => false;
 
 /**
  * Achtergrondvideo met poster-fallback.
@@ -20,16 +30,12 @@ export default function HeroVideo({
   className?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [motionOk, setMotionOk] = useState(false);
+  const motionOk = useSyncExternalStore(
+    subscribeMotion,
+    readMotionOk,
+    serverMotionOk
+  );
   const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setMotionOk(!mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setMotionOk(!e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
 
   return (
     <div aria-hidden className={`absolute inset-0 overflow-hidden ${className}`}>

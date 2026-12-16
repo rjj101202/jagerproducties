@@ -1,13 +1,54 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
-import { CtaBand, Frame, PageHeader, Slate, VideoEmbed } from "@/components/ui";
+import {
+  ArrowLink,
+  CtaBand,
+  Frame,
+  PageHeader,
+  Slate,
+  VideoEmbed,
+} from "@/components/ui";
+import { graph, videoObject } from "@/lib/schema";
 import { MEDIA } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Video voor events — aftermovies, sport, festivals en verenigingen",
+  title: "Eventvideo Utrecht: aftermovies, sport en festivals",
   description:
-    "Aftermovies, sportregistraties en festivalvideo's die de energie van je event vasthouden. Gedraaid tussen het publiek, gemonteerd op het ritme van de avond.",
+    "Aftermovies, sportregistraties en festivalvideo's door videograaf Remy Jager, Utrecht. Gedraaid tussen het publiek, gemonteerd op het ritme van de avond. Heel Nederland.",
+  alternates: { canonical: "/events" },
 };
+
+const VIDEOS = [
+  {
+    caption: "Stevin — Kennisevent",
+    meta: "KENNISEVENT · 16:9",
+    title: "Stevin: kennisevent",
+    description: "Videoverslag van het kennisevent van Stevin.",
+    src: "https://player.vimeo.com/video/1249620449?title=0&byline=0&portrait=0&dnt=1",
+  },
+  {
+    caption: "De Maaltuin",
+    meta: "HORECA · 16:9",
+    title: "De Maaltuin: horecavideo",
+    description: "Horecavideo voor De Maaltuin.",
+    src: "https://player.vimeo.com/video/1014752844?title=0&byline=0&portrait=0&dnt=1",
+  },
+  {
+    caption: "Swim to Fight Cancer",
+    meta: "AFTERMOVIE · 16:9",
+    title: "Swim to Fight Cancer: aftermovie Stichtse Vecht",
+    description: "Aftermovie van Swim to Fight Cancer in Stichtse Vecht, met dronebeelden.",
+    src: "https://player.vimeo.com/video/1014734945?title=0&byline=0&portrait=0&dnt=1",
+  },
+  {
+    caption: "Winkelcentrum Bisonspoor",
+    meta: "EVENT · 16:9",
+    title: "Winkelcentrum Bisonspoor: eventvideo",
+    description: "Eventvideo voor Winkelcentrum Bisonspoor.",
+    src: "https://player.vimeo.com/video/996175955?title=0&byline=0&portrait=0&dnt=1",
+  },
+];
 
 const TYPES = [
   {
@@ -51,84 +92,39 @@ const TYPES = [
 export default function EventsPage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          VIDEOS.map((v) =>
+            videoObject({ name: v.title, description: v.description, src: v.src })
+          )
+        )}
+      />
       <PageHeader
-        kicker="Voor events"
+        kicker="Voor events · aftermovie & sportvideo"
         title="Films die het weer laten gebeuren"
         intro="Ik film tussen het publiek, en zorg dat ik de emotie van de gasten vastleg. Zodat de sfeer van het evenement goed terug is te zien. De mensen maken je feest, en ik leg die mensen vast. Kijk hieronder hoe ik te werk ga!"
       />
 
       <section className="px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-6xl space-y-16">
-          <Reveal>
-            <Frame
-              caption="Stevin — Kennisevent"
-              meta="KENNISEVENT · 16:9"
-              ratio="aspect-video"
-            >
-              <VideoEmbed
-                src="https://player.vimeo.com/video/1249620449?title=0&byline=0&portrait=0&dnt=1"
-                title="Stevin — Kennisevent"
-              />
-            </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame
-              caption="De Maaltuin"
-              meta="HORECA · 16:9"
-              ratio="aspect-video"
-            >
-              <iframe
-                src="https://player.vimeo.com/video/1014752844?title=0&byline=0&portrait=0&dnt=1"
-                title="De Maaltuin"
-                loading="lazy"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full"
-              />
-            </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame
-              caption="Swim to Fight Cancer"
-              meta="AFTERMOVIE · 16:9"
-              ratio="aspect-video"
-            >
-              <iframe
-                src="https://player.vimeo.com/video/1014734945?title=0&byline=0&portrait=0&dnt=1"
-                title="Swim to Fight Cancer"
-                loading="lazy"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full"
-              />
-            </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame
-              caption="Winkelcentrum Bisonspoor"
-              meta="EVENT · 16:9"
-              ratio="aspect-video"
-            >
-              <iframe
-                src="https://player.vimeo.com/video/996175955?title=0&byline=0&portrait=0&dnt=1"
-                title="Winkelcentrum Bisonspoor"
-                loading="lazy"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full"
-              />
-            </Frame>
-          </Reveal>
+          {VIDEOS.map((v) => (
+            <Reveal key={v.src}>
+              <Frame caption={v.caption} meta={v.meta} ratio="aspect-video">
+                <VideoEmbed src={v.src} title={v.title} />
+              </Frame>
+            </Reveal>
+          ))}
         </div>
       </section>
 
       <section className="px-5 pb-16 md:px-8 md:pb-24">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <Slate scene="01" tc="00:00:06:00" title="Wat ik voor events maak" />
+            <Slate
+              scene="01"
+              tc="00:00:06:00"
+              title="Wat ik voor events maak: aftermovie, sport, festival, club"
+            />
           </Reveal>
 
           <div className="mt-14 space-y-20">
@@ -159,6 +155,19 @@ export default function EventsPage() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal className="mt-14">
+            <ul className="flex flex-wrap gap-x-8 gap-y-3">
+              <li>
+                <ArrowLink href="/aftermovie-laten-maken">
+                  Aftermovie laten maken
+                </ArrowLink>
+              </li>
+              <li>
+                <ArrowLink href="/videograaf-utrecht">Videograaf Utrecht</ArrowLink>
+              </li>
+            </ul>
+          </Reveal>
         </div>
       </section>
 

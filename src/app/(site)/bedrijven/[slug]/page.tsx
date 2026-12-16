@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
 import PageSlide from "@/components/PageSlide";
 import Reveal from "@/components/Reveal";
 import { CtaBand, Frame, VideoEmbed } from "@/components/ui";
 import { CASES, getCase, nextCase } from "@/lib/cases";
+import { graph, videoObject } from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -22,8 +25,9 @@ export async function generateMetadata({
   const c = getCase(slug);
   if (!c) return {};
   return {
-    title: `Casus ${c.client} — ${c.tagline}`,
+    title: `Casus ${c.client}: ${c.tagline}`,
     description: c.summary,
+    alternates: { canonical: `/bedrijven/${c.slug}` },
   };
 }
 
@@ -42,12 +46,30 @@ export default async function CasePage({
 
   return (
     <PageSlide>
+      <JsonLd
+        data={graph(
+          [c.hero, ...c.more].map((v) =>
+            videoObject({
+              name: v.title,
+              description: v.body ?? `${c.client}: ${v.title}`,
+              src: v.src,
+            })
+          )
+        )}
+      />
       <div className="border-b border-line px-5 pb-14 pt-32 md:px-8 md:pb-20 md:pt-40">
         <div className="mx-auto max-w-6xl">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Bedrijven", path: "/bedrijven" },
+              { name: c.client, path: `/bedrijven/${c.slug}` },
+            ]}
+          />
           <Link
             href={`/bedrijven#${c.slug}`}
             transitionTypes={["nav-back"]}
-            className="group inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.18em] text-dim hover:text-ink"
+            className="group mt-6 inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.18em] text-dim hover:text-ink"
           >
             <span
               aria-hidden

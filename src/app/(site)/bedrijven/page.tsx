@@ -14,16 +14,17 @@ import {
 import { CASES } from "@/lib/cases";
 
 export const metadata: Metadata = {
-  title: "Video voor bedrijven — bedrijfsfilm, recruitment, product & social",
+  title: "Bedrijfsvideo Utrecht: bedrijfsfilm, recruitment & social",
   description:
-    "Bedrijfsfilms, recruitmentvideo's, productvideo's en social content die je merk laten zien zoals het echt is. Eén videograaf, korte lijnen, oplevering in elk formaat.",
+    "Bedrijfsfilms, recruitmentvideo's, productvideo's en social content door videograaf Remy Jager uit Utrecht. Eén maker, korte lijnen, oplevering in elk formaat.",
+  alternates: { canonical: "/bedrijven" },
 };
 
 export default function BedrijvenPage() {
   return (
     <PageSlide>
       <PageHeader
-        kicker="Voor bedrijven"
+        kicker="Voor bedrijven · videograaf Utrecht"
         title="Films die je merk vertellen"
         intro="Een goede bedrijfsvideo voelt niet als reclame, maar als een eerlijk verhaal dat toevallig heel goed gefilmd is. Dat is precies wat ik maak: beeld waarin klanten en kandidaten jouw bedrijf herkennen."
       />
@@ -34,7 +35,7 @@ export default function BedrijvenPage() {
             <Slate
               scene="01"
               tc="00:00:08:00"
-              title="Casussen"
+              title="Bedrijfsfilms uit Utrecht: drie casussen"
               intro="Drie opdrachtgevers, drie verhalen. Bekijk de film en klik door naar de casus voor de achtergrond en de andere video's uit het project."
             />
           </Reveal>
@@ -197,7 +198,21 @@ export default function BedrijvenPage() {
             ))}
           </div>
           <Reveal className="mt-10">
-            <ArrowLink href="/werk">Bekijk eerst het werk</ArrowLink>
+            <ul className="flex flex-wrap gap-x-8 gap-y-3">
+              <li>
+                <ArrowLink href="/bedrijfsfilm-laten-maken">
+                  Bedrijfsfilm laten maken
+                </ArrowLink>
+              </li>
+              <li>
+                <ArrowLink href="/recruitmentvideo-laten-maken">
+                  Recruitmentvideo laten maken
+                </ArrowLink>
+              </li>
+              <li>
+                <ArrowLink href="/werk">Bekijk eerst het werk</ArrowLink>
+              </li>
+            </ul>
           </Reveal>
         </div>
       </section>

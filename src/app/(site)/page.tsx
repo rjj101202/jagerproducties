@@ -1,13 +1,53 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import HeroVideo from "@/components/HeroVideo";
+import JsonLd from "@/components/JsonLd";
 import LogoBand from "@/components/LogoBand";
 import Reveal from "@/components/Reveal";
+import Testimonials from "@/components/Testimonials";
 import { ArrowLink, CtaBand, Frame, Slate } from "@/components/ui";
-import { MAILTO, MEDIA } from "@/lib/site";
+import { graph, videoObject } from "@/lib/schema";
+import { MAILTO, MEDIA, SERVICE_LINKS } from "@/lib/site";
+
+const TITLE = "Videograaf Utrecht | Jager Producties";
+const DESCRIPTION =
+  "Videograaf in Utrecht voor bedrijfsfilms, recruitmentvideo's, aftermovies en sportvideo's. Jager Producties van Remy Jager werkt door heel Nederland. Vaste prijs, één aanspreekpunt.";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+};
+
+const SELECTS = [
+  {
+    caption: "Stevin — kennisevent",
+    meta: "EVENT · KENNISEVENT",
+    title: "Stevin: kennisevent door Jager Producties",
+    description:
+      "Videoverslag van het kennisevent van Stevin: sprekers, gesprekken en de sfeer van de dag in één film.",
+    src: "https://player.vimeo.com/video/1249620449?title=0&byline=0&portrait=0&dnt=1",
+  },
+  {
+    caption: "De Maaltuin — horecavideo",
+    meta: "HORECA · SFEER",
+    title: "De Maaltuin: horecavideo door Jager Producties",
+    description:
+      "Horecavideo voor De Maaltuin: keuken, borden en gastvrijheid vertellen samen het verhaal.",
+    src: "https://player.vimeo.com/video/1014752844?title=0&byline=0&portrait=0&dnt=1",
+  },
+];
 
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          SELECTS.map((v) =>
+            videoObject({ name: v.title, description: v.description, src: v.src })
+          )
+        )}
+      />
       {/* ——— HERO: fullscreen shot uit de montage ——— */}
       <section className="grain relative flex h-svh max-h-[1100px] min-h-[640px] flex-col justify-end overflow-hidden">
         <HeroVideo src={MEDIA.heroVideo} poster={MEDIA.heroPoster} />
@@ -24,7 +64,7 @@ export default function Home() {
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 md:px-8 md:pb-24">
           <p className="title-rise font-mono text-[12px] uppercase tracking-[0.25em] text-amber">
-            Videoproductie voor bedrijven &amp; events
+            Videograaf Utrecht · bedrijven &amp; events
           </p>
           <h1 className="title-rise mt-5 max-w-4xl font-display text-[13vw] uppercase leading-[0.98] tracking-wide sm:text-7xl md:text-8xl">
             Beeld dat
@@ -32,8 +72,10 @@ export default function Home() {
             blijft hangen
           </h1>
           <p className="title-rise-late mt-6 max-w-xl text-lg leading-relaxed text-ink/85">
-            Een videoproductiebedrijf uit Utrecht, dat met veel passie en
-            plezier voor jou je event of bedrijf vastlegt. Tot snel!
+            Jager Producties is het videoproductiebedrijf van videograaf Remy
+            Jager in Utrecht. Ik maak bedrijfsfilms, recruitmentvideo&apos;s,
+            aftermovies en sportvideo&apos;s voor opdrachtgevers in heel
+            Nederland.
           </p>
           <div className="title-rise-late mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <a
@@ -56,7 +98,7 @@ export default function Home() {
             <Slate
               scene="01"
               tc="00:00:12:00"
-              title="Bedrijfs- of Event Video's"
+              title="Videoproductie voor bedrijven en events in Utrecht"
               intro="We bieden twee soorten video's aan: voor bedrijven of events. Kijk voor de mogelijkheden op de pagina's hieronder."
             />
           </Reveal>
@@ -132,6 +174,19 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal className="mt-10">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-dim">
+              Direct naar
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-3">
+              {SERVICE_LINKS.map((s) => (
+                <li key={s.href}>
+                  <ArrowLink href={s.href}>{s.label}</ArrowLink>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 
@@ -148,38 +203,20 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-12 space-y-14">
-            <Reveal>
-              <Frame
-                caption="Stevin — kennisevent"
-                meta="EVENT · KENNISEVENT"
-                ratio="aspect-video"
-              >
-                <iframe
-                  src="https://player.vimeo.com/video/1249620449?title=0&byline=0&portrait=0&dnt=1"
-                  title="Stevin — kennisevent door Jager Producties"
-                  loading="lazy"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  className="absolute inset-0 h-full w-full"
-                />
-              </Frame>
-            </Reveal>
-            <Reveal>
-              <Frame
-                caption="De Maaltuin — horecavideo"
-                meta="HORECA · SFEER"
-                ratio="aspect-video"
-              >
-                <iframe
-                  src="https://player.vimeo.com/video/1014752844?title=0&byline=0&portrait=0&dnt=1"
-                  title="De Maaltuin — horecavideo door Jager Producties"
-                  loading="lazy"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  className="absolute inset-0 h-full w-full"
-                />
-              </Frame>
-            </Reveal>
+            {SELECTS.map((v) => (
+              <Reveal key={v.src}>
+                <Frame caption={v.caption} meta={v.meta} ratio="aspect-video">
+                  <iframe
+                    src={v.src}
+                    title={v.title}
+                    loading="lazy"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                    className="absolute inset-0 h-full w-full"
+                  />
+                </Frame>
+              </Reveal>
+            ))}
           </div>
 
           <Reveal className="mt-10">
@@ -187,6 +224,8 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      <Testimonials scene="02b" />
 
       {/* ——— SCENE 03: de maker ——— */}
       <section className="border-t border-line bg-panel/40 px-5 py-20 md:px-8 md:py-28">

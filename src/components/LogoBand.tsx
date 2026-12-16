@@ -23,9 +23,10 @@ export default function LogoBand() {
           <img
             src={logo.src}
             alt={hidden || copy > 0 ? "" : logo.name}
+            title={logo.name}
             width={logo.width}
             height={logo.height}
-            loading="lazy"
+            loading={!hidden && copy === 0 ? "eager" : "lazy"}
             style={{ height: logo.displayHeight, width: "auto" }}
             className={`max-w-none transition duration-300 ${
               logo.badge

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { graph, organizationGraph } from "@/lib/schema";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Fonts staan lokaal in ./fonts (Google Fonts, latin-subset), zodat de
@@ -31,16 +33,16 @@ const plexMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Videoproductie voor bedrijven en events`,
-    template: `%s — ${SITE_NAME}`,
+    default: `${SITE_NAME} | Videoproductie voor bedrijven en events`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Jager Producties maakt video die blijft hangen: bedrijfsfilms, recruitmentvideo's, aftermovies en sportregistraties. Van eerste idee tot laatste frame, door videograaf Remy Jager.",
+  description: SITE_DESCRIPTION,
   openGraph: {
     siteName: SITE_NAME,
     locale: "nl_NL",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -61,6 +63,7 @@ export default function RootLayout({
             __html: "document.documentElement.classList.add('js')",
           }}
         />
+        <JsonLd data={graph(organizationGraph())} />
       </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

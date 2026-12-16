@@ -1,8 +1,53 @@
 export const SITE_NAME = "Jager Producties";
-export const SITE_URL = "https://jagerproducties.nl";
+export const SITE_URL = "https://www.jagerproducties.nl";
+export const SITE_DESCRIPTION =
+  "Jager Producties is het videoproductiebedrijf van videograaf Remy Jager in Utrecht. Bedrijfsfilms, recruitmentvideo's, aftermovies en sportvideo's voor bedrijven, organisaties en events door heel Nederland.";
 export const EMAIL = "info@jagerproducties.nl";
 export const TEL = "06 81 09 88 95";
 export const KVK = "90470826";
+/** Telefoonnummer in internationaal formaat (voor schema.org / tel:-links). */
+export const TEL_INTL = "+31681098895";
+export const CITY = "Utrecht";
+
+/**
+ * Profielen van Jager Producties / Remy Jager. Lege waarden worden nergens
+ * gerenderd en niet in schema.org `sameAs` opgenomen.
+ * TODO(Remy): Instagram- en YouTube-URL invullen, en de LinkedIn-URL
+ * vervangen door de bedrijfspagina zodra die bestaat.
+ */
+export const SOCIALS = {
+  linkedin: "https://www.linkedin.com/in/remy-jager-66961b14b",
+  vimeo: "https://vimeo.com/user211547360",
+  instagram: "",
+  youtube: "",
+} as const;
+
+export const SOCIAL_LINKS = (
+  [
+    ["LinkedIn", SOCIALS.linkedin],
+    ["Vimeo", SOCIALS.vimeo],
+    ["Instagram", SOCIALS.instagram],
+    ["YouTube", SOCIALS.youtube],
+  ] as const
+).filter(([, href]) => href !== "");
+
+/** Dienstpagina's (landingspagina's), gebruikt in footer, sitemap en links. */
+export const SERVICE_LINKS = [
+  { href: "/videograaf-utrecht", label: "Videograaf Utrecht" },
+  { href: "/bedrijfsfilm-laten-maken", label: "Bedrijfsfilm laten maken" },
+  { href: "/recruitmentvideo-laten-maken", label: "Recruitmentvideo laten maken" },
+  { href: "/aftermovie-laten-maken", label: "Aftermovie laten maken" },
+] as const;
+
+/**
+ * Testimonials. De component rendert niets zolang alle quotes leeg zijn.
+ * TODO(Remy): letterlijke quotes van de oude site invullen (Femke van
+ * Fan Work Marketing en FC De Bilt); geen verzonnen reviews.
+ */
+export const TESTIMONIALS: { name: string; org: string; quote: string }[] = [
+  { name: "Femke", org: "Fan Work Marketing", quote: "" },
+  { name: "", org: "FC De Bilt", quote: "" },
+];
 
 export const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
   "Videoproject — laten we praten"
