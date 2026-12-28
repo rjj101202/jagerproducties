@@ -13,7 +13,9 @@ import {
   SITE_URL,
   SOCIALS,
   TEL_INTL,
+  HOTFROG,
 } from "@/lib/site";
+import { uploadDateForEmbedSrc } from "@/lib/vimeo-upload-dates";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -71,6 +73,7 @@ export function organizationGraph() {
         SOCIALS.vimeo,
         SOCIALS.instagram,
         SOCIALS.youtube,
+        HOTFROG,
       ]),
       makesOffer: SERVICES.map((name) => ({
         "@type": "Offer",
@@ -108,21 +111,19 @@ export type VideoInput = {
   description: string;
   /** Embed-URL (iframe-src); query-parameters worden gestript. */
   src: string;
-  /** ISO-datum. TODO(Remy): echte uploaddatum per video invullen. */
+  /** ISO 8601 met timezone; anders uit {@link uploadDateForEmbedSrc}. */
   uploadDate?: string;
 };
 
-/** Tijdelijke uploaddatum zolang Remy de echte datums niet heeft ingevuld. */
-export const PLACEHOLDER_UPLOAD_DATE = "2025-01-01";
-
 export function videoObject(v: VideoInput) {
+  const uploadDate = v.uploadDate ?? uploadDateForEmbedSrc(v.src);
   return {
     "@type": "VideoObject",
     name: v.name,
     description: v.description,
     thumbnailUrl: `${SITE_URL}${MEDIA.heroPoster}`,
     embedUrl: v.src.split("?")[0],
-    uploadDate: v.uploadDate ?? PLACEHOLDER_UPLOAD_DATE,
+    ...(uploadDate ? { uploadDate } : {}),
     publisher: { "@id": ORG_ID },
   };
 }

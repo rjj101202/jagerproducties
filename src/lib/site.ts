@@ -9,6 +9,10 @@ export const KVK = "90470826";
 export const TEL_INTL = "+31681098895";
 export const CITY = "Utrecht";
 
+/** Geverifieerd bedrijfsprofiel (Hotfrog). */
+export const HOTFROG =
+  "https://www.hotfrog.nl/company/AaJ_IfUoc7OG5Zq70ALtXw/jager-producties/utrecht/movies-video";
+
 /**
  * Profielen van Jager Producties / Remy Jager. Lege waarden worden nergens
  * gerenderd en niet in schema.org `sameAs` opgenomen.

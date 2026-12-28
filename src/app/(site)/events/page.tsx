@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import {
@@ -105,6 +106,30 @@ export default function EventsPage() {
         intro="Ik film tussen het publiek, en zorg dat ik de emotie van de gasten vastleg. Zodat de sfeer van het evenement goed terug is te zien. De mensen maken je feest, en ik leg die mensen vast. Kijk hieronder hoe ik te werk ga!"
       />
 
+      <section className="border-b border-line px-5 pb-10 pt-2 md:px-8">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <p className="max-w-2xl text-[16px] leading-relaxed text-dim">
+              Voor festivals, sportdagen en bedrijfsfeesten maak ik vooral{" "}
+              <Link
+                href="/aftermovie-laten-maken"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                aftermovies
+              </Link>
+              . Op de pagina{" "}
+              <Link
+                href="/videograaf-utrecht"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                videograaf Utrecht
+              </Link>{" "}
+              lees je hoe ik als maker in Utrecht door heel Nederland werk.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-6xl space-y-16">
           {VIDEOS.map((v) => (
@@ -149,6 +174,19 @@ export default function EventsPage() {
                     </h3>
                     <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-dim">
                       {d.body}
+                      {d.nr === "01" && (
+                        <>
+                          {" "}
+                          Meer over prijs en werkwijze:{" "}
+                          <Link
+                            href="/aftermovie-laten-maken"
+                            className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+                          >
+                            aftermovie laten maken
+                          </Link>
+                          .
+                        </>
+                      )}
                     </p>
                   </div>
                 </div>
@@ -165,6 +203,9 @@ export default function EventsPage() {
               </li>
               <li>
                 <ArrowLink href="/videograaf-utrecht">Videograaf Utrecht</ArrowLink>
+              </li>
+              <li>
+                <ArrowLink href="/bedrijven/revolt">Casus Revolt (bedrijfsfilm)</ArrowLink>
               </li>
             </ul>
           </Reveal>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import { ArrowLink, CtaBand, Frame, PageHeader } from "@/components/ui";
@@ -27,6 +28,7 @@ type CaseItem = {
   link?: { href: string; label: string };
   /** Interne casuspagina, als die bestaat. */
   caseHref?: string;
+  aftermovieHref?: string;
   facts: string[];
 };
 
@@ -96,6 +98,7 @@ const CASES: CaseItem[] = [
       "https://player.vimeo.com/video/1014734945?title=0&byline=0&portrait=0&dnt=1",
     meta: "EVENT · AFTERMOVIE",
     body: "Aftermovie van Swim to Fight Cancer in Stichtse Vecht, het zwemevenement waar deelnemers geld ophalen voor de strijd tegen kanker. Ook hier met dronebeelden.",
+    aftermovieHref: "/aftermovie-laten-maken",
     facts: [
       "Opdrachtgever: Swim to Fight Cancer Stichtse Vecht",
       "Genre: aftermovie / event",
@@ -192,6 +195,18 @@ export default function WerkPage() {
                       <ArrowLink href={c.caseHref} className="mt-5">
                         Bekijk de casus {c.client}
                       </ArrowLink>
+                    )}
+                    {c.aftermovieHref && (
+                      <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-dim">
+                        Zelf een event? Bekijk{" "}
+                        <Link
+                          href={c.aftermovieHref}
+                          className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+                        >
+                          aftermovie laten maken
+                        </Link>
+                        .
+                      </p>
                     )}
                     {c.link && (
                       <a

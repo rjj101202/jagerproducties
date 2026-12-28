@@ -18,6 +18,10 @@ const OLD_URLS: { source: string; destination: string }[] = [
   { source: "/portfolio", destination: "/werk" },
   { source: "/over-ons", destination: "/over" },
   { source: "/over-mij", destination: "/over" },
+  { source: "/about", destination: "/over" },
+  { source: "/about/", destination: "/over" },
+  { source: "/works", destination: "/werk" },
+  { source: "/works/", destination: "/werk" },
   // WordPress-restanten
   { source: "/wp-content/:path*", destination: "/" },
   { source: "/wp-admin/:path*", destination: "/" },

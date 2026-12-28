@@ -29,6 +29,8 @@ export type Case = {
   /** Overige video's binnen deze casus. */
   more: CaseVideo[];
   link?: { href: string; label: string };
+  /** Optionele SEO-metadata; anders tagline/summary. */
+  seo?: { title: string; description: string };
 };
 
 export const CASES: Case[] = [
@@ -63,6 +65,11 @@ export const CASES: Case[] = [
       "Rol: concept, camera, montage",
       "Formaat: 16:9",
     ],
+    seo: {
+      title: "Casus Revolt: brand video laadpalen",
+      description:
+        "Brand video en uitlegvideo's voor Revolt over laadpalen in abonnementsvorm, stroomtekort en how-to's. Videoproductie door Jager Producties, Utrecht.",
+    },
     more: [
       {
         title: "Stroomtekort",
@@ -120,6 +127,11 @@ export const CASES: Case[] = [
       "Rol: interviews, camera, montage",
       "Samenwerking: doorlopend",
     ],
+    seo: {
+      title: "Casus Stichting Duos: patiëntenvideo's",
+      description:
+        "Patiëntenvideo's voor Stichting Duos: patiënten en artsen over onderzoek en behandeling bij urologische kanker. Doorlopend door Jager Producties.",
+    },
     more: [
       {
         title: "Salvage brachytherapie bij prostaatkanker",
@@ -162,6 +174,11 @@ export const CASES: Case[] = [
       "Rol: concept, camera, montage",
       "Formaat: 16:9 en 9:16",
     ],
+    seo: {
+      title: "Casus MPower: brand video en social",
+      description:
+        "Brand video en verticale social shorts voor MPower, op locatie tussen de mensen om wie het gaat. Videoproductie door Remy Jager, Utrecht.",
+    },
     more: [
       {
         title: "Short: Techniekhok",
