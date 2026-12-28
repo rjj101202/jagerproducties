@@ -99,7 +99,7 @@ export default function Home() {
               scene="01"
               tc="00:00:12:00"
               title="Videoproductie voor bedrijven en events in Utrecht"
-              intro="We bieden twee soorten video's aan: voor bedrijven of events. Kijk voor de mogelijkheden op de pagina's hieronder."
+              intro="We bieden twee soorten video's aan: voor bedrijven of events. Van bedrijfsfilm en recruitmentvideo tot aftermovie: alles onder één dak bij je videograaf in Utrecht."
             />
           </Reveal>
 
@@ -176,7 +176,59 @@ export default function Home() {
           </div>
 
           <Reveal className="mt-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-dim">
+            <p className="max-w-2xl text-[16px] leading-relaxed text-dim">
+              Zoek je een specifieke dienst? Bekijk{" "}
+              <Link
+                href="/bedrijfsfilm-laten-maken"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                bedrijfsfilm laten maken
+              </Link>
+              ,{" "}
+              <Link
+                href="/recruitmentvideo-laten-maken"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                recruitmentvideo laten maken
+              </Link>{" "}
+              of{" "}
+              <Link
+                href="/aftermovie-laten-maken"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                aftermovie laten maken
+              </Link>
+              . In het{" "}
+              <Link
+                href="/bedrijven"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                werk voor bedrijven
+              </Link>{" "}
+              staan casussen zoals{" "}
+              <Link
+                href="/bedrijven/revolt"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                Revolt
+              </Link>
+              ,{" "}
+              <Link
+                href="/bedrijven/mpower"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                MPower
+              </Link>{" "}
+              en{" "}
+              <Link
+                href="/bedrijven/stichting-duos"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                Stichting Duos
+              </Link>
+              .
+            </p>
+            <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-dim">
               Direct naar
             </p>
             <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-3">

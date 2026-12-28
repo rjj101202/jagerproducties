@@ -29,6 +29,52 @@ export default function BedrijvenPage() {
         intro="Een goede bedrijfsvideo voelt niet als reclame, maar als een eerlijk verhaal dat toevallig heel goed gefilmd is. Dat is precies wat ik maak: beeld waarin klanten en kandidaten jouw bedrijf herkennen."
       />
 
+      <section className="border-b border-line px-5 pb-10 pt-2 md:px-8">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <p className="max-w-2xl text-[16px] leading-relaxed text-dim">
+              Wil je eerst de dienstpagina&apos;s bekijken?{" "}
+              <Link
+                href="/bedrijfsfilm-laten-maken"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                Bedrijfsfilm laten maken
+              </Link>{" "}
+              en{" "}
+              <Link
+                href="/recruitmentvideo-laten-maken"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                recruitmentvideo laten maken
+              </Link>{" "}
+              leggen uit hoe zo&apos;n productie verloopt. Hieronder vind je drie
+              casussen met achtergrond en extra video&apos;s:{" "}
+              <Link
+                href="/bedrijven/revolt"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                Revolt
+              </Link>
+              ,{" "}
+              <Link
+                href="/bedrijven/stichting-duos"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                Stichting Duos
+              </Link>{" "}
+              en{" "}
+              <Link
+                href="/bedrijven/mpower"
+                className="text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+              >
+                MPower
+              </Link>
+              .
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-6xl">
           <Reveal>
@@ -207,6 +253,11 @@ export default function BedrijvenPage() {
               <li>
                 <ArrowLink href="/recruitmentvideo-laten-maken">
                   Recruitmentvideo laten maken
+                </ArrowLink>
+              </li>
+              <li>
+                <ArrowLink href="/aftermovie-laten-maken">
+                  Aftermovie laten maken
                 </ArrowLink>
               </li>
               <li>

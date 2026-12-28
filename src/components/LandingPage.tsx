@@ -44,6 +44,21 @@ export default function LandingPage({ slug }: { slug: string }) {
       />
 
       <PageHeader kicker={l.kicker} title={l.h1} intro={l.intro} />
+      {l.spotlightLinks && l.spotlightLinks.length > 0 && (
+        <section className="border-b border-line px-5 pb-10 pt-2 md:px-8">
+          <div className="mx-auto max-w-6xl">
+            <Reveal>
+              <ul className="flex flex-wrap gap-x-8 gap-y-3">
+                {l.spotlightLinks.map((link) => (
+                  <li key={link.href}>
+                    <ArrowLink href={link.href}>{link.label}</ArrowLink>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* Scene 01: wat je krijgt */}
       <section className="px-5 py-16 md:px-8 md:py-24">
@@ -88,6 +103,11 @@ export default function LandingPage({ slug }: { slug: string }) {
                 <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-dim">
                   {v.description}
                 </p>
+                {v.caseHref && (
+                  <ArrowLink href={v.caseHref} className="mt-4">
+                    Lees de casus
+                  </ArrowLink>
+                )}
               </Reveal>
             ))}
           </div>

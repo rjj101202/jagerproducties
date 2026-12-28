@@ -25,8 +25,8 @@ export async function generateMetadata({
   const c = getCase(slug);
   if (!c) return {};
   return {
-    title: `Casus ${c.client}: ${c.tagline}`,
-    description: c.summary,
+    title: c.seo?.title ?? `Casus ${c.client}: ${c.tagline}`,
+    description: c.seo?.description ?? c.summary,
     alternates: { canonical: `/bedrijven/${c.slug}` },
   };
 }

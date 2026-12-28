@@ -15,6 +15,8 @@ export type LandingVideo = {
   meta: string;
   description: string;
   portrait?: boolean;
+  /** Interne casuspagina bij deze productie. */
+  caseHref?: string;
 };
 
 export type Landing = {
@@ -39,6 +41,8 @@ export type Landing = {
   cta: string;
   /** Verwante pagina's onderaan. */
   related: { href: string; label: string }[];
+  /** Optionele interne links direct onder de intro (indexeerbaar, niet in de footer). */
+  spotlightLinks?: { href: string; label: string }[];
   serviceName: string;
 };
 
@@ -147,6 +151,12 @@ export const LANDINGS: Landing[] = [
       },
     ],
     cta: "Zoek je een videograaf in Utrecht? Eén mailtje is genoeg.",
+    spotlightLinks: [
+      { href: "/aftermovie-laten-maken", label: "Aftermovie laten maken" },
+      { href: "/recruitmentvideo-laten-maken", label: "Recruitmentvideo laten maken" },
+      { href: "/bedrijven/revolt", label: "Casus Revolt" },
+      { href: "/bedrijven/mpower", label: "Casus MPower" },
+    ],
     related: [
       { href: "/bedrijfsfilm-laten-maken", label: "Bedrijfsfilm laten maken" },
       { href: "/recruitmentvideo-laten-maken", label: "Recruitmentvideo laten maken" },
@@ -253,6 +263,11 @@ export const LANDINGS: Landing[] = [
       },
     ],
     cta: "Vertel me wanneer je event is, dan hou ik de datum vrij.",
+    spotlightLinks: [
+      { href: "/events", label: "Eventvideo en portfolio" },
+      { href: "/videograaf-utrecht", label: "Videograaf Utrecht" },
+      { href: "/bedrijven/mpower", label: "Casus MPower (brand video)" },
+    ],
     related: [
       { href: "/events", label: "Alles over eventvideo" },
       { href: "/videograaf-utrecht", label: "Videograaf Utrecht" },
@@ -262,13 +277,19 @@ export const LANDINGS: Landing[] = [
   {
     slug: "bedrijfsfilm-laten-maken",
     serviceName: "Bedrijfsfilm",
-    title: "Bedrijfsfilm laten maken in Utrecht",
+    title: "Bedrijfsfilm en bedrijfsvideo laten maken in Utrecht",
     description:
-      "Bedrijfsfilm laten maken? Videograaf Remy Jager (Utrecht) maakt bedrijfsfilms die niet als reclame voelen. Van concept tot montage, vaste prijs, voor heel Nederland.",
+      "Bedrijfsvideo of bedrijfsfilm laten maken in Utrecht? Remy Jager maakt eerlijke bedrijfsfilms voor heel Nederland: concept, draaidag, montage en vaste prijs.",
     kicker: "Bedrijfsfilm · Utrecht",
     h1: "Bedrijfsfilm laten maken",
     intro:
-      "Een goede bedrijfsfilm voelt niet als reclame, maar als een eerlijk verhaal dat toevallig heel goed gefilmd is. Ik maak bedrijfsfilms voor bedrijven en organisaties in Utrecht en de rest van Nederland: gedraaid op jullie locatie, met jullie mensen, in jullie woorden.",
+      "Een goede bedrijfsfilm voelt niet als reclame, maar als een eerlijk verhaal dat toevallig heel goed gefilmd is. Als videograaf in Utrecht maak ik bedrijfsvideo's en bedrijfsfilms voor bedrijven door heel Nederland: gedraaid op jullie locatie, met jullie mensen, in jullie woorden.",
+    spotlightLinks: [
+      { href: "/bedrijven/revolt", label: "Casus Revolt (brand video)" },
+      { href: "/bedrijven/mpower", label: "Casus MPower" },
+      { href: "/bedrijven/stichting-duos", label: "Casus Stichting Duos" },
+      { href: "/recruitmentvideo-laten-maken", label: "Recruitmentvideo laten maken" },
+    ],
     offer: {
       title: "Wat je krijgt bij een bedrijfsfilm",
       intro:
@@ -297,6 +318,7 @@ export const LANDINGS: Landing[] = [
         title: "Revolt: brand video",
         src: VIMEO("1249620492"),
         meta: "BRAND · 16:9",
+        caseHref: "/bedrijven/revolt",
         description:
           "Brand video voor Revolt, aanbieder van laadpalen in abonnementsvorm: één film die laat zien waar het bedrijf voor staat.",
       },
@@ -304,6 +326,7 @@ export const LANDINGS: Landing[] = [
         title: "MPower: brand video",
         src: VIMEO("1046776509"),
         meta: "BRAND · 16:9",
+        caseHref: "/bedrijven/mpower",
         description:
           "Brand video voor MPower, gedraaid op locatie tussen de mensen om wie het gaat.",
       },
@@ -442,6 +465,12 @@ export const LANDINGS: Landing[] = [
       },
     ],
     cta: "Laat zien wie jullie zijn. Eén mailtje is genoeg.",
+    spotlightLinks: [
+      { href: "/bedrijfsfilm-laten-maken", label: "Bedrijfsfilm laten maken" },
+      { href: "/bedrijven/mpower", label: "Casus MPower" },
+      { href: "/bedrijven/stichting-duos", label: "Casus Stichting Duos" },
+      { href: "/videograaf-utrecht", label: "Videograaf Utrecht" },
+    ],
     related: [
       { href: "/bedrijfsfilm-laten-maken", label: "Bedrijfsfilm laten maken" },
       { href: "/bedrijven", label: "Casussen voor bedrijven" },
